@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Garden — Latihan Pertama</title>
+
+  <!-- BAGIAN 2: CSS (Mengatur tampilan, warna, dan efek) -->
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0b0f19;
+      color: #facc72;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background: #9d31ce;
+      border: 1px solid #243049;
+      border-radius:16px;
+      padding: 28px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2000px);
+      border-color: #38bdf8;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 92px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #12bdf8;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #9ca3af;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: #38bdf8;
+      color: #081018;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    #detail-catatan {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #243049;
+      color: #cbd5e1;
+      font-size: 14px;
+      display: none; /* Awalnya disembunyikan */
+    }
+  </style>
+</head>
+
+<body>
+  <!-- BAGIAN 1: HTML (Kerangka & isi elemen di layar) -->
+  <main class="card">
+    <span class="badge">Catatan Belajar #01</span>
+    <h1>Ruang Catatan Pertamaku</h1>
+    <p>
+      Ini adalah halaman web pertamaku yang dibuat dari nol. Klik tombol di bawah
+      untuk membuka isi catatan.
+    </p>
+    <button id="tombol-buka">Buka Catatan</button>
+
+    <div id="detail-catatan">
+      <strong>Insight hari ini:</strong> HTML menyusun struktur, CSS mengatur
+      tampilan dan gerak, sedangkan JavaScript membuat halaman merespons aksi
+      pengguna.
+    </div>
+  </main>
+
+  <!-- BAGIAN 3: JavaScript (Logika & interaksi saat tombol diklik) -->
+  <script>
+    const tombol = document.getElementById("tombol-buka");
+    const detail = document.getElementById("detail-catatan");
+    let terbuka = false;
+
+    tombol.addEventListener("click", () => {
+      terbuka = !terbuka;
+
+      if (terbuka) {
+        detail.style.display = "block";
+        tombol.textContent = "Jangan Kepo!";
+      } else {
+        detail.style.display = "none";
+        tombol.textContent = "Intip dikit boleh lah yah~";
+      }
+    });
+  </script>
+</body>
+</html>	
+
+
